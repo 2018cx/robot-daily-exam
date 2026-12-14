@@ -1,0 +1,31 @@
+{
+  "release": "2.0.0",
+  "generated": "<date, written at release time and reviewed by a second person>",
+  "harbor": "0.20.0",
+  "platform": "linux/amd64",
+  "packages": [
+    {
+      "name": "rdev3-cafe-1d-nav",
+      "mode": "nav",
+      "path": "envs/robot-daily-exam/rdev3-cafe-1d-nav",
+      "sha256": "<hash of the package's canonical file list>",
+      "url": "https://hub.harborframework.com/<job or package link>"
+    }
+  ],
+  "images": {
+    "world": "ghcr.io/tapeo-ai/rde:1204-world@sha256:<digest>",
+    "render": "ghcr.io/tapeo-ai/rde:1204-render@sha256:<digest>",
+    "agent": "ghcr.io/tapeo-ai/rde:agent@sha256:<digest>",
+    "main": "<digest, if a candidate ships a prebuilt main image>"
+  },
+  "assets": [
+    {
+      "name": "cafe",
+      "source": "https://<project-controlled location>",
+      "recipe": "envs/contrib/cafe-barista/docker/Dockerfile.world",
+      "sha256": "<content hash of the addition>",
+      "license": "<SPDX, with attribution where it asks for it>"
+    }
+  ],
+  "previous": "<the release this one rolls back to, if it has to>"
+}

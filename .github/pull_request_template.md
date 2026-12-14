@@ -13,6 +13,14 @@ A fix to the documentation or a script: the base is main. Say what it fixes and 
 - [ ] Everything is inside `envs/contrib/<name>/`, with a `CONTRIB.md` made from the template
 - [ ] No run folders, keys, pictures, videos or large assets in the commits
 
+## Where it is
+
+<!-- Tick one. CONTRIBUTING.md, "How a contribution moves", says what each means. -->
+
+- [ ] An idea: `CONTRIB.md` only, nothing has been run
+- [ ] Runnable: the package is here and a day has been worked in it
+- [ ] Runnable, but still a draft: the package is here, some subtasks have no solution yet
+
 ## Validation
 
 <!-- For a runnable contribution. An idea needs none of this: delete the section. -->
@@ -23,6 +31,18 @@ A fix to the documentation or a script: the base is main. Say what it fixes and 
 **How it went**
 
 <!-- A few lines: what you ran, what the robot got done, anything that did not behave as you meant it to. -->
+
+## Solution
+
+<!-- Recommended, not required. A solution for a task that will be scored goes by email, not in here. -->
+
+- [ ] `oracle/` holds a script that does the subtasks in this contribution, and `CONTRIB.md` says how to run it
+- [ ] There is no solution yet, and this pull request is a draft for that reason
+- [ ] A solution for the whole day:
+
+## What counts as a failure
+
+<!-- What looks like success and must not be counted; for example, the bottle taken straight to bed 4. -->
 
 ## Nice to have
 
@@ -37,5 +57,6 @@ A fix to the documentation or a script: the base is main. Say what it fixes and 
 <!-- Only if the contribution brings images of its own; otherwise delete the section. -->
 
 - [ ] The images are on a public registry, and the package names them
-- [ ] The Dockerfiles are in `docker/`, and `CONTRIB.md` says where the added files can be downloaded
+- [ ] `CONTRIB.md` gives each image as `repo@sha256`, and where the added files can be downloaded, with a size and a SHA-256
+- [ ] The Dockerfiles are in `docker/`, built on the released world and render images
 - [ ] Every third-party asset is listed in `CONTRIB.md` with its source and its license
