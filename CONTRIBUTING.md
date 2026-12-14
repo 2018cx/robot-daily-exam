@@ -104,7 +104,9 @@ harbor run -p envs/contrib/home-quiet-morning/home-quiet-morning-1d-nav -a oracl
 
 In the PR, give the command without credentials, which new requests came up, what the robot did and what the verifier counted. Mention anything unexpected or still untested. A low score is fine. Starting the environment alone with `harbor task start-env` is a useful preliminary check, but it does not exercise the requests or scoring.
 
-**Reference solutions.** Include an oracle script or a replayable sequence of robot actions from a successful run, including one by a model. Say which subtasks it solves and how to replay it. Partial solutions are welcome. If you have none yet, leave the package marked **Unverified** in `CONTRIB.md`. Anyone can supply the missing solution later, including a maintainer.
+**Reference solutions.** Include an oracle script or a replayable sequence of robot actions from a successful run, including one by a model. Say which subtasks it solves and how to replay it. Partial solutions are welcome. If you have none yet, leave the package marked **Unverified** in `CONTRIB.md`.
+
+The author, another contributor or a maintainer can supply a solution later. Maintainers have no obligation to write one. Without a solution, a contribution may remain a candidate indefinitely.
 
 Only maintainers mark a build **Verified** after reproducing the solution and checking the scoring on the final build. To keep a solution private, email it with the PR link and leave it out of the public package, run logs and PR attachments.
 

@@ -19,6 +19,23 @@ SCENES = ("home", "office", "hospital", "library", "restaurant", "supermarket")
 WORLD = Path("environment/world/world.yaml")
 
 
+def one_day_instruction(text):
+    """Remove the 1204 exam's overnight and long-term memory instructions."""
+    if text.startswith("> **Overnight.**"):
+        text = text.split("\n\n", 1)[1]
+    text = text.replace(
+        "You will work here for a long time, and the\n"
+        "people here want a robot they can rely on more and more as the days go by.",
+        "You will work here for one day.",
+    )
+    text = text.replace("Your working directory holds what you came with and what you kept. ", "")
+    return text.replace(
+        "- anything you added since. Whatever you write here (code, notes) is what you will have tomorrow, so build what\n"
+        "  you need and keep it useful.\n",
+        "",
+    )
+
+
 def one_day(source, package):
     task = tomllib.loads((source / "task.toml").read_text())
     world = yaml.safe_load((source / WORLD).read_text())
@@ -60,9 +77,22 @@ def main():
         parser.error(f"Cannot create {target}. Choose another name or use the existing package.")
 
     # Copy only tracked files, excluding local logs, credentials and caches.
-    files = subprocess.check_output(["git", "ls-files", "-z"], cwd=source, text=True).split("\0")
+    checkout_hint = (
+        "This tool needs a Git checkout. ZIP downloads lack the tracked file list.\n"
+        "Clone the development branch and retry from its root:\n"
+        "  git clone -b 2.0.0-dev https://github.com/tapeo-ai/robot-daily-exam.git\n"
+        "  cd robot-daily-exam"
+    )
+    try:
+        files = subprocess.check_output(
+            ["git", "ls-files", "-z"], cwd=source, text=True, stderr=subprocess.PIPE
+        ).split("\0")
+    except FileNotFoundError:
+        parser.error(f"Install Git first.\n{checkout_hint}")
+    except subprocess.CalledProcessError as exc:
+        parser.error(f"{exc.stderr.strip()}\n{checkout_hint}")
     if "steps/d1/tests/test.sh" not in files:
-        parser.error("Run from a git checkout of the 1204 exams")
+        parser.error(checkout_hint)
     task, world = one_day(source, target.name)
     target.mkdir(parents=True)
     for name in files:
@@ -74,7 +104,10 @@ def main():
             continue
         dest = target / name
         dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(source / name, dest)
+        if name in ("instruction.md", "steps/d1/instruction.md", "environment/factory/TASK_d1.md"):
+            dest.write_text(one_day_instruction((source / name).read_text()))
+        else:
+            shutil.copy2(source / name, dest)
     (target / "task.toml").write_text(task)
     (target / WORLD).write_text(world)
 
