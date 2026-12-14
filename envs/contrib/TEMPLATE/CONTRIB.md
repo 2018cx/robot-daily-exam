@@ -1,16 +1,16 @@
-# <title of the contribution>
+# <Title of the contribution>
 
 | | |
 |---|---|
-| Stage | idea / runnable |
-| Kind | subtasks in an existing scene / new scene / new robot |
-| Scene | <one of home, office, library, hospital, restaurant, supermarket, or the new place> |
-| Robot | <Galaxea R1 Pro, or another> |
-| Contributors | <name, affiliation: as they should appear in the acknowledgments> |
+| Stage | Idea / Runnable |
+| Kind | New subtasks / New scene / New robot |
+| Scene | `<scene>` |
+| Robot | Galaxea R1 Pro (replace if different) |
+| Contributors | <names, affiliations if desired, and what each person contributed> |
 
 ## What it is
 
-<The place, the robot's job there, and who the users are. For subtasks in an existing scene: what they add to it.>
+<Where does the robot work, who needs its help and what does this add to the exam?>
 
 ## Subtasks
 
@@ -20,25 +20,30 @@
 
 ## Hidden context
 
-<What the robot is not told, and how the users let it know: a complaint, an answer to a question, something going wrong.>
+<What must the robot learn? How can it find out through a question, a complaint or an observation?>
 
-<!-- An idea ends here. The sections below are for a runnable contribution. What happened when you ran its day goes into the description of the pull request, not into this file. -->
+<!-- An idea ends here. Delete the rest. For a runnable contribution, report the run in the PR. -->
 
 ## How to run
 
-| | |
-|---|---|
-| Packages | `<package>` (mode), ... |
-| Images | the released ones / `<your world image>`, `<your render image>` |
-| Machine | <cores and memory it needs, if more than the released exams> |
+- Package and mode: `envs/contrib/<name>/<package>` (nav / motors)
+- Images: the released images / <world and render image references>
+- Extra requirements, if any:
+- Command, with placeholders for model names and no credentials:
 
-```bash
-harbor run -p envs/contrib/<name>/<package> -a <harness> -m <model> -o runs --job-name <job name> -y
-```
+## Verification
 
-## Images and assets
+**Unverified** — maintainers update this after the release checks pass.
 
-<Only for a new scene or robot. The Dockerfiles are in `docker/`. Where the files they add can be downloaded.>
+## Reference solution and scoring (recommended for review)
+
+- A plausible mistake that must earn no credit:
+- Reference solution (script, replayable trajectory, sent privately, or none yet)
+- Subtasks covered, gaps and replay instructions, if available
+
+## Images and assets (only for a new scene or robot)
+
+<Where to download the files used by docker/, and how to build the images.>
 
 | Asset | Source | License |
 |---|---|---|

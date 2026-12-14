@@ -1,64 +1,41 @@
 # Contributing to Robot Daily Exam
 
-The current release has six scenes, each a ten-day exam of ten subtasks a day. The next one, 2.0, is put together in the open, on the branch [`2.0.0-dev`](https://github.com/tapeo-ai/robot-daily-exam/tree/2.0.0-dev), and anyone can add to it: an idea, new subtasks for a scene, a new scene, a new robot.
+**An idea is enough to open a pull request for 2.0.** If you have a working package, show what happened on one day. **A reference solution is strongly encouraged for a runnable PR and required for release.**
 
 | You want to | How |
 |---|---|
-| Put a model or an agent harness on the leaderboard | Run the exams and submit on the website: [evals/README.md](evals/README.md#submitting-to-the-leaderboard) |
-| Contribute to 2.0: an idea, subtasks, a scene, a robot | Open a pull request to `2.0.0-dev` that adds one folder under `envs/contrib/` |
+| Contribute an idea, subtasks, a scene or a robot | Open a PR to [`2.0.0-dev`](https://github.com/tapeo-ai/robot-daily-exam/tree/2.0.0-dev) for one folder under `envs/contrib/` |
+| Put a model or harness on the leaderboard | [Submit results on the website](evals/README.md#submitting-to-the-leaderboard) |
 | Report a problem | Open an issue with the "Problem report" form |
-| Fix the documentation or a script | Open a pull request to `main` |
+| Fix the documentation or a script | Open a PR to `main` |
 
-If you would rather not use GitHub, email is just as welcome: send the same content to **dengjiaji@gmail.com**, with the same title as the subject, and we answer by email.
+You can also email **dengjiaji@gmail.com** with the same content and the PR title as the subject.
 
 ## Contributing to 2.0
 
 ### One contribution is one folder
 
-```
-envs/contrib/<name>/
-  CONTRIB.md        what it is, who made it, how to run it
-  <package>/        a Harbor package, once there is one (or several, such as one per mode)
-  docker/           for a new scene or robot: the Dockerfiles of your images
-```
-
-`<name>` is short and in lower case, the scene first: `hospital-night-shift`, `cafe-barista`. Start `CONTRIB.md` from [the template](https://github.com/tapeo-ai/robot-daily-exam/blob/2.0.0-dev/envs/contrib/TEMPLATE/CONTRIB.md).
-
-How much the folder holds is up to you. It can grow over several pull requests, yours or someone else's:
-
-| Stage | The folder holds | What it takes |
+| Stage | What to submit | When it is ready for review |
 |---|---|---|
-| Idea | `CONTRIB.md` only: the place, the robot's job, the users, the subtasks, the hidden context | Nothing has to run |
-| Runnable | The package as well, on the released images | The [validation](#validation) |
-| Runnable, with a new scene or robot | The package, your images on a public registry, their Dockerfiles, the list of assets and licenses | The validation |
+| Idea | `envs/contrib/<name>/CONTRIB.md` only | You describe the users, requests, success criteria and what the robot needs to discover. No run is needed. |
+| Runnable | The same file plus a Harbor package | You [ran one day](#validation) with an agent or a reference solution and describe the outcome in the PR. |
 
-The more of it there is, the more likely it is chosen: a package that runs, images of your own for a scene or robot, a reference solution, a day you ran yourself. None of that has to be there to open a pull request, and none of it keeps a good idea out: an idea can be submitted first, and the runs, the package or the solution added as they come, in the same pull request.
+**Idea.** Copy [the template](https://github.com/tapeo-ai/robot-daily-exam/blob/2.0.0-dev/envs/contrib/TEMPLATE/CONTRIB.md) through “Hidden context”. See [a complete example](https://github.com/tapeo-ai/robot-daily-exam/blob/2.0.0-dev/envs/contrib/TEMPLATE/EXAMPLE.md). On GitHub, select `2.0.0-dev` and use **Add file** to create `envs/contrib/home-quiet-morning/CONTRIB.md` with your own folder name. You can do this entirely in the browser.
+
+**Runnable.** Add your Harbor package under `envs/contrib/<name>/<package>/`. Start with [one day in an existing scene](#subtasks-in-an-existing-scene). A [new scene or robot](#a-new-scene-or-a-new-robot) also needs public images, Dockerfiles and asset licenses. You can add a package to an existing idea. Keep the original contributors in the credits.
 
 ### How a contribution moves
 
-```mermaid
-flowchart TD
-    A["Write CONTRIB.md"] --> B{"Can it run yet?"}
-    B -->|"No, an idea"| C["Draft pull request"]
-    B -->|"Yes"| D["Add the package,<br/>and its images if it has its own"]
-    D --> C
-    C --> F["Review, questions and changes<br/>in the same pull request"]
-    F --> G["Merged into 2.0.0-dev:<br/>a candidate, anyone may build on it"]
-    G --> H["We run it ourselves<br/>before it is released"]
-    H -->|"Something is wrong"| F
-    H --> I["Chosen for 2.0 and released"]
-```
+1. **Open a PR.** Use Draft while you are writing. Mark it ready for review when it meets either row above. A missing solution does not block review or merge.
+2. **Become a candidate.** We review the design and, for runnable packages, check the environment, scoring and asset licenses. Once merged into `2.0.0-dev`, anyone can build on the contribution in a follow-up PR.
+3. **Join a release.** We select candidates and verify the final build against the [maintainer checklist](https://github.com/tapeo-ai/robot-daily-exam/blob/2.0.0-dev/envs/contrib/VERIFICATION.md). Before release, maintainers must reproduce a solution for every new subtask, check that incorrect actions earn no credit and confirm the tasks can all be completed in one continuous day. Only released exams count towards the leaderboard.
 
-| Where it is | What that means |
-|---|---|
-| A pull request | Nothing is claimed about it yet. A draft is the normal state of one that is still being written |
-| Merged into `2.0.0-dev` | A candidate: there to run, to compare, and to build on. It is not part of a release |
-| In a release | We have run it on our machines, checked that its subtasks can be done, and chosen it. Until then it is a candidate |
+Contributions included in 2.0 are acknowledged in its release notes and paper. For substantial contributions we invite the contributors to join the paper as authors.
 
 ### The pull request
 
-1. Fork the repository. In the fork dialog, clear "Copy the `main` branch only", so that your fork has `2.0.0-dev`.
-2. Branch from `2.0.0-dev` and add your folder. Leave everything outside it as it is.
+1. For local work, fork the repository. In the fork dialog, clear "Copy the `main` branch only", so that your fork has `2.0.0-dev`.
+2. Branch from `2.0.0-dev` and add or update one folder. Use a short lowercase name with the scene first, such as `home-quiet-morning`.
 
    ```bash
    git clone https://github.com/<you>/robot-daily-exam && cd robot-daily-exam
@@ -72,9 +49,8 @@ flowchart TD
    git fetch upstream 2.0.0-dev && git checkout -b <name> upstream/2.0.0-dev
    ```
 
-3. Open the pull request with `2.0.0-dev` as its base. GitHub proposes `main`: change it in the "base" menu above the title. If it went to `main` all the same, we move it; nothing has to be opened again.
-4. Fill in the description. For a runnable contribution it carries the [validation](#validation): what you ran, and whatever else you want to show, dropped straight into the description box.
-5. Give it one of these titles:
+3. Commit and push your folder to your fork. Open a PR with `2.0.0-dev` as the base. If it went to `main`, we can move it.
+4. Choose a title below and fill in the PR description. For an idea, delete the validation and image sections.
 
 | Title | For |
 |---|---|
@@ -83,65 +59,69 @@ flowchart TD
 | `[Scene] <place>: <one line>` | A new scene |
 | `[Robot] <robot>: <one line>` | A new robot |
 
-For example: `[Subtasks] hospital: night-shift handover, four subtasks`.
+A title might be `[Subtasks] hospital: night-shift handover, four subtasks`.
 
-An idea needs no fork on your machine: on the `2.0.0-dev` branch, GitHub's "Add file" button creates `envs/contrib/<name>/CONTRIB.md` and opens the pull request for you.
+By opening a pull request you agree that the files in it are released under this repository's [MIT license](LICENSE).
 
 ### Subtasks in an existing scene
 
-A package is about 200 KB of text and runs on the released images, so nothing has to be built.
+From the repository root on `2.0.0-dev`, create a one-day package with the released images. The name starts with the scene (`home`, `office`, `library`, `hospital`, `restaurant` or `supermarket`). Choose `nav` or `motors`. The command uses [uv](evals/README.md#1-install-three-things) and does not start Docker or call a model.
 
-1. Copy the package of the scene, for example `envs/robot-daily-exam/rdev3-home-10d-motors`, into your folder. [envs/README.md](envs/README.md) describes what each file is.
-2. Give it a name of its own, as the folder's name and as `name` in `task.toml`, so that it is not taken for one of the released exams.
-3. Change the day. The users, the items, the subtasks (the files call them requests), the hidden context and the scoring are in `environment/world/world.yaml`; what the cameras draw is in `environment/render/stage.json`. Items come from the objects already in the images, listed in [ASSETS.md](ASSETS.md). The released packages are the reference for the format.
+```bash
+uv run envs/contrib/new.py home-quiet-morning nav
+```
+
+This creates `envs/contrib/home-quiet-morning/home-quiet-morning-1d-nav/` and a `CONTRIB.md` if one does not already exist. It keeps the scene's original day, including its requests. **Edit the day before you run it.** Copying a full released exam by hand would schedule ten days.
+
+- In `environment/world/world.yaml`, edit the users, items, requests, hidden context and scoring. The [available assets](ASSETS.md) are already in the images.
+- Keep `environment/render/stage.json` in sync with what the cameras should draw. See [the package layout](envs/README.md#what-a-package-holds).
+- Fill in `CONTRIB.md`, including the command to reproduce your run. A useful addition is one near miss the scorer should reject, such as delivering an item to the wrong desk in the right room.
 
 ### A new scene or a new robot
 
-Scenes, robots and objects live in the images, so this kind comes with images of your own. The released images are the reference for how they are laid out.
+Use an existing scene as the starting point for your package. Give your contribution its own name and update the package path, `[task].name` in `task.toml` and the scene or robot settings to match.
 
-1. Look at how the released images hold a scene and a robot. A scene is one folder, `/assets/scenes/<scene>/` in the world image and `/drawn/scenes/<scene>/` in the render image, with the same content: the drawn scene (`scene.usdc`, its materials and textures) and its collision model (`mjcf/`). A robot is one folder under `robots/` beside them, and a profile in `/app/env_server/venue/robots/` of the world image.
-2. Build your images on the released ones (`ghcr.io/haochen2115/rde:1204-world`, `:1204-render`) and push them to a public registry such as ghcr.io or Docker Hub. Name them in your package's `environment/docker-compose.yaml`, so that the package runs as it is.
-3. Put the Dockerfiles into `docker/` in your folder. The files they add (scenes, meshes, textures) are too large for git: say in `CONTRIB.md` where they can be downloaded.
+1. Follow the layout of the released images. A scene lives in `/assets/scenes/<scene>/` in the world image and `/drawn/scenes/<scene>/` in the render image. Both contain `scene.usdc`, materials, textures and the collision model in `mjcf/`. A robot has a folder under `robots/` beside `scenes/` and a profile in `/app/env_server/venue/robots/` in the world image.
+2. Build on `ghcr.io/haochen2115/rde:1204-world` and `ghcr.io/haochen2115/rde:1204-render`. Push the images to a public registry and use those references in `environment/docker-compose.yaml`.
+3. Put the Dockerfiles in `envs/contrib/<name>/docker/`. Document build steps and downloads for large files in `CONTRIB.md`. Keep meshes and textures out of git.
 4. List every third-party asset with its source and its license, in the form of [ASSETS.md](ASSETS.md). The license has to allow redistribution for research.
 
 ### Validation
 
-A runnable contribution shows, in the description of its pull request, that it has been tried: the environment comes up, and a day has been worked in it. Everything else is welcome but not asked for.
+**Run one day that exercises your changes.** Start with [machine setup](evals/README.md#3-run-setupsh) and [model endpoints](evals/README.md#5-prepare-the-two-model-endpoints). Choose **one** of the following commands and substitute your package path. Both use the simulated users' model.
 
-| | What | How |
-|---|---|---|
-| Required | The environment starts | `RDE_NPC_BACKEND=off harbor task start-env -p envs/contrib/<name>/<package>` |
-| Required | A day has been worked in it | `harbor run -p envs/contrib/<name>/<package> -a <harness> -m <model> -o runs --job-name <job name> -y`, with any model and harness, and the users' model set as in [evals/README.md](evals/README.md). Say what you ran and what came of it |
-| Recommended | A reference solution | The robot's actions for the subtasks you add, as a script or a recorded trajectory: a script goes in `solution/` inside the package, where Harbor runs it with `-a oracle`; a trajectory can be linked in the description. It is the clearest sign that the subtasks can be done, and it counts for a great deal when we choose |
-| Optional | What it looks like | A few camera images and the day's replay video, dropped into the description box of the pull request, where they play in the page. GitHub takes up to 10 MB a file, `.mp4`, `.mov` or `.webm` (H.264 plays everywhere) |
-| Optional | The score | The `reward.json` of the days, pasted into the description |
-| Optional | A run can be inspected | Remove the keys and upload it to Harbor Hub as public: `bash evals/redact_runs.sh runs/<job name>`, then `harbor upload runs/<job name> --public`. Give the job link |
+**With an agent.** Use any harness and model. Replace `MODEL` with its name.
 
-A low score is fine, and tells us the day is not trivial: today's models complete few subtasks, and that is what the benchmark measures. What we want to see is that the day runs and reads the way you meant it to; we look at the rest ourselves when we review.
+```bash
+harbor run -p envs/contrib/home-quiet-morning/home-quiet-morning-1d-nav -a claude-code -m MODEL -o runs --job-name quiet-agent -y
+```
 
-Runs, pictures and videos stay out of git. A run folder holds your model's key until `redact_runs.sh` has removed it, so a pull request carries links to Harbor Hub and never the folder itself; pictures and videos belong in the description, where they stay with the pull request and do not grow the repository.
+**With a reference solution.** Put the script in the package at `solution/solve.sh`. No agent model is needed.
 
-### What happens next
+```bash
+harbor run -p envs/contrib/home-quiet-morning/home-quiet-morning-1d-nav -a oracle -o runs --job-name quiet-oracle -y
+```
 
-1. We look at the pull request and answer in it. For a runnable contribution we run it on our machines and check that every subtask can be done, that the scoring is fair, and that the licenses allow redistribution. We may ask for changes.
-2. We merge it into `2.0.0-dev`. A merged contribution is a candidate for 2.0 and is there for everyone to run and to build on.
-3. For the release we choose among the candidates, regenerate the packages and rebuild the images ourselves, so the released files may differ in detail from yours. The chosen ones move to `envs/robot-daily-exam/`.
-4. Contributions that go into 2.0 are acknowledged in its release notes and in its paper. For substantial contributions we invite the contributors to join the paper as authors.
+In the PR, give the command without credentials, which new requests came up, what the robot did and what the verifier counted. Mention anything unexpected or still untested. A low score is fine. Starting the environment alone with `harbor task start-env` is a useful preliminary check, but it does not exercise the requests or scoring.
 
-By opening a pull request you agree that the files in it are released under this repository's [MIT license](LICENSE).
+**Reference solutions.** Include an oracle script or a replayable sequence of robot actions from a successful run, including one by a model. Say which subtasks it solves and how to replay it. Partial solutions are welcome. If you have none yet, leave the package marked **Unverified** in `CONTRIB.md`. Anyone can supply the missing solution later, including a maintainer.
+
+Only maintainers mark a build **Verified** after reproducing the solution and checking the scoring on the final build. To keep a solution private, email it with the PR link and leave it out of the public package, run logs and PR attachments.
+
+**Optional evidence.** Attach a score, screenshots, video or a Harbor Hub link to the PR. Keep runs and media out of git. Before sharing any run, use `bash evals/redact_runs.sh runs/<job-name>` and inspect the files yourself. The script only recognizes some key formats. If in doubt, share a short summary instead.
 
 ## Reporting a problem
 
-Open an issue with the "Problem report" form, titled `[Problem] <package>: <one line>`, or send the same by email. The form asks for:
+Open an issue with the "Problem report" form, titled `[Problem] <package>: <one line>`, or email the same details.
 
-- the package (scene and mode) and the release (`1204`);
-- the machine (cores, memory, operating system) and the Harbor version;
-- the agent harness and the model;
-- what you expected and what happened, with the lines of the log that show it;
+- the package (scene and mode) and the release (`1204`)
+- the machine (cores, memory, operating system) and the Harbor version
+- the agent harness and the model
+- what you expected and what happened, with the lines of the log that show it
 - the Harbor Hub job link, if the run is uploaded.
 
-Run `bash evals/redact_runs.sh runs/<job name>` before you copy anything out of a run, and never paste an API key into an issue. [evals/README.md](evals/README.md) has notes on some failures we have seen; please look there first.
+Redact and inspect any logs [before sharing them](#validation). Never paste an API key into an issue. Check [evals/README.md](evals/README.md) for known problems.
 
 ## Fixes to the documentation and the scripts
 
-Pull requests to `main` are welcome for the documentation and for the scripts in `evals/` and `setup.sh`. The packages in `envs/robot-daily-exam/` are the release as it was scored, so they stay as they are; changes to an exam come as a contribution to 2.0.
+Pull requests to `main` are welcome for the documentation and for the scripts in `evals/` and `setup.sh`. Keep the scored packages in `envs/robot-daily-exam/` unchanged. Submit exam changes to 2.0.

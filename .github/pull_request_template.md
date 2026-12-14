@@ -1,41 +1,35 @@
 <!--
-A contribution to 2.0 (an idea, subtasks, a scene, a robot): the base of this pull request is 2.0.0-dev, not main,
-and it adds one folder, envs/contrib/<name>/. CONTRIBUTING.md has the details.
-A fix to the documentation or a script: the base is main. Say what it fixes and delete the rest.
+Docs or script fix? Target main, say what you fixed and how you checked it, and delete the rest.
+For 2.0, target 2.0.0-dev. Use [Idea], [Subtasks] <scene>:, [Scene] <place>: or [Robot] <robot>:.
+A complete idea is ready for review. Draft is for work in progress.
 -->
 
 ## What this adds
 
-<!-- One or two sentences. The details are in envs/contrib/<name>/CONTRIB.md. -->
+<!-- One or two sentences. Keep the task design in CONTRIB.md. -->
 
-- [ ] The base branch is `2.0.0-dev`
-- [ ] The title begins with `[Idea]`, `[Subtasks] <scene>:`, `[Scene] <place>:` or `[Robot] <robot>:`
-- [ ] Everything is inside `envs/contrib/<name>/`, with a `CONTRIB.md` made from the template
-- [ ] No run folders, keys, pictures, videos or large assets in the commits
+- [ ] This targets `2.0.0-dev` and changes only `envs/contrib/<name>/`, including `CONTRIB.md`.
+- [ ] The commits contain no credentials, run folders, media or large assets.
 
-## Validation
+<!-- Idea? Delete everything below this line. -->
 
-<!-- For a runnable contribution. An idea needs none of this: delete the section. -->
+## One day in the simulator
 
-- [ ] The environment starts: `RDE_NPC_BACKEND=off harbor task start-env -p envs/contrib/<name>/<package>`
-- [ ] A day has been worked in it — harness and model:
+<!-- One run with an agent OR a reference solution is enough. A low score is fine. -->
 
-**How it went**
+- Package, command without secrets, and model or oracle:
+- New requests encountered, what the robot did, and how the verifier scored it:
+- Unexpected behaviour or subtasks still untested, if any:
 
-<!-- A few lines: what you ran, what the robot got done, anything that did not behave as you meant it to. -->
+## Reference solution
 
-## Nice to have
+<!-- Strongly encouraged for review. Required before release. Keep the package marked Unverified until maintainers reproduce the solution and check scoring. -->
 
-<!-- None of this is required. Delete what you do not have. -->
+Script or replayable trajectory, subtasks covered and gaps (or “sent privately” / “none yet”):
 
-- Pictures and the day's replay video, dropped in here (up to 10 MB a file; .mp4, .mov or .webm):
-- The score — the `reward.json` of the days:
-- The run on Harbor Hub (public, keys removed with `evals/redact_runs.sh`):
+<!-- Optional evidence includes scores, screenshots, video or a reviewed public run link. -->
 
-## New scene or robot
+## New scene or robot only
 
-<!-- Only if the contribution brings images of its own; otherwise delete the section. -->
-
-- [ ] The images are on a public registry, and the package names them
-- [ ] The Dockerfiles are in `docker/`, and `CONTRIB.md` says where the added files can be downloaded
-- [ ] Every third-party asset is listed in `CONTRIB.md` with its source and its license
+- [ ] The package uses the public images named in `CONTRIB.md`.
+- [ ] I included Dockerfiles in `docker/` and documented downloads, asset sources and licenses in `CONTRIB.md`.
