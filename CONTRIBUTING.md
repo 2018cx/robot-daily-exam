@@ -18,7 +18,6 @@ If you would rather not use GitHub, email is just as welcome: send the same cont
 ```
 envs/contrib/<name>/
   CONTRIB.md        what it is, who made it, how to run it
-  oracle/           a reference solution for the subtasks you add, once there is one
   <package>/        a Harbor package, once there is one (or several, such as one per mode)
   docker/           for a new scene or robot: the Dockerfiles of your images
 ```
@@ -33,6 +32,8 @@ How much the folder holds is up to you. It can grow over several pull requests, 
 | Runnable | The package as well, on the released images | The [validation](#validation) |
 | Runnable, with a new scene or robot | The package, your images on a public registry, their Dockerfiles, the list of assets and licenses | The validation |
 
+The more of it there is, the more likely it is chosen: a package that runs, images of your own for a scene or robot, a reference solution, a day you ran yourself. None of that has to be there to open a pull request, and none of it keeps a good idea out: an idea can be submitted first, and the runs, the package or the solution added as they come, in the same pull request.
+
 ### How a contribution moves
 
 ```mermaid
@@ -40,22 +41,19 @@ flowchart TD
     A["Write CONTRIB.md"] --> B{"Can it run yet?"}
     B -->|"No, an idea"| C["Draft pull request"]
     B -->|"Yes"| D["Add the package,<br/>and its images if it has its own"]
-    D --> E["Draft pull request;<br/>a solution is welcome, not asked for"]
+    D --> C
     C --> F["Review, questions and changes<br/>in the same pull request"]
-    E --> F
     F --> G["Merged into 2.0.0-dev:<br/>a candidate, anyone may build on it"]
-    G --> H["We build it once and verify it<br/>on our machines"]
+    G --> H["We run it ourselves<br/>before it is released"]
     H -->|"Something is wrong"| F
-    H --> I["Chosen for 2.0 and released<br/>from the same build, pinned by a lock file"]
+    H --> I["Chosen for 2.0 and released"]
 ```
 
 | Where it is | What that means |
 |---|---|
-| A pull request | Nothing is claimed about it yet. A draft is the normal state of a contribution that still needs a solution |
+| A pull request | Nothing is claimed about it yet. A draft is the normal state of one that is still being written |
 | Merged into `2.0.0-dev` | A candidate: there to run, to compare, and to build on. It is not part of a release |
-| In a release | We have verified the package and the images themselves, and a lock file pins exactly what was verified. [envs/contrib/VERIFICATION.md](https://github.com/tapeo-ai/robot-daily-exam/blob/2.0.0-dev/envs/contrib/VERIFICATION.md) says what the check is |
-
-What you have to show stops at the pull request (the [validation](#validation)); everything after the merge is ours to do.
+| In a release | We have run it on our machines, checked that its subtasks can be done, and chosen it. Until then it is a candidate |
 
 ### The pull request
 
@@ -75,7 +73,7 @@ What you have to show stops at the pull request (the [validation](#validation));
    ```
 
 3. Open the pull request with `2.0.0-dev` as its base. GitHub proposes `main`: change it in the "base" menu above the title. If it went to `main` all the same, we move it; nothing has to be opened again.
-4. Fill in the description. For a runnable contribution it carries the [validation](#validation): what you ran, and whatever else you want to show, dropped straight into the description box. It can be a draft: open it early, and let it fill up.
+4. Fill in the description. For a runnable contribution it carries the [validation](#validation): what you ran, and whatever else you want to show, dropped straight into the description box.
 5. Give it one of these titles:
 
 | Title | For |
@@ -93,8 +91,8 @@ An idea needs no fork on your machine: on the `2.0.0-dev` branch, GitHub's "Add 
 
 A package is about 200 KB of text and runs on the released images, so nothing has to be built.
 
-1. Copy the package of the scene, for example `envs/robot-daily-exam/rdev3-home-10d-motors`, into your folder. [envs/README.md](envs/README.md) describes what each file is. If your subtasks fit in one day, keep the day you change and leave the other nine as they are; the day you changed is the one that gets verified first.
-2. Give it a name of its own, as the folder's name and as `name` in `task.toml`, so that it is not taken for one of the released exams. Keep the shape of the released names, `rdev3-<scene>-<days>d-<mode>`: the leaderboard reads a package's scene, days and mode from its name, and skips anything that does not look like one.
+1. Copy the package of the scene, for example `envs/robot-daily-exam/rdev3-home-10d-motors`, into your folder. [envs/README.md](envs/README.md) describes what each file is.
+2. Give it a name of its own, as the folder's name and as `name` in `task.toml`, so that it is not taken for one of the released exams.
 3. Change the day. The users, the items, the subtasks (the files call them requests), the hidden context and the scoring are in `environment/world/world.yaml`; what the cameras draw is in `environment/render/stage.json`. Items come from the objects already in the images, listed in [ASSETS.md](ASSETS.md). The released packages are the reference for the format.
 
 ### A new scene or a new robot
@@ -102,26 +100,22 @@ A package is about 200 KB of text and runs on the released images, so nothing ha
 Scenes, robots and objects live in the images, so this kind comes with images of your own. The released images are the reference for how they are laid out.
 
 1. Look at how the released images hold a scene and a robot. A scene is one folder, `/assets/scenes/<scene>/` in the world image and `/drawn/scenes/<scene>/` in the render image, with the same content: the drawn scene (`scene.usdc`, its materials and textures) and its collision model (`mjcf/`). A robot is one folder under `robots/` beside them, and a profile in `/app/env_server/venue/robots/` of the world image.
-2. Build your images on the released ones (`ghcr.io/haochen2115/rde:1204-world`, `:1204-render`) and push them to a public registry such as ghcr.io or Docker Hub. Name them in your package's `environment/docker-compose.yaml`, so that the package runs as it is. Give the full `repo@sha256` reference of each image in `CONTRIB.md`, not only the tag.
-3. Put the Dockerfiles into `docker/` in your folder. The files they add (scenes, meshes, textures) are too large for git: say in `CONTRIB.md` where they can be downloaded, with a size and a SHA-256 for each archive. A download link or an asset-only image on a public registry is enough; we can build the world and render images from the released ones and your files.
+2. Build your images on the released ones (`ghcr.io/haochen2115/rde:1204-world`, `:1204-render`) and push them to a public registry such as ghcr.io or Docker Hub. Name them in your package's `environment/docker-compose.yaml`, so that the package runs as it is.
+3. Put the Dockerfiles into `docker/` in your folder. The files they add (scenes, meshes, textures) are too large for git: say in `CONTRIB.md` where they can be downloaded.
 4. List every third-party asset with its source and its license, in the form of [ASSETS.md](ASSETS.md). The license has to allow redistribution for research.
-
-Your images are how the contribution runs while it is a candidate. For a release we build world and render from the released images and the files you supplied, so that nothing in 2.0 depends on a registry of your own; if your images and that build differ, the build is what gets verified.
 
 ### Validation
 
-A runnable contribution shows, in the description of its pull request, that it has been tried: the environment comes up, and a day has been worked in it. The first two rows below are all that is required; a solution is the one thing we would most like to see, and the rest is welcome.
+A runnable contribution shows, in the description of its pull request, that it has been tried: the environment comes up, and a day has been worked in it. Everything else is welcome but not asked for.
 
 | | What | How |
 |---|---|---|
 | Required | The environment starts | `RDE_NPC_BACKEND=off harbor task start-env -p envs/contrib/<name>/<package>` |
 | Required | A day has been worked in it | `harbor run -p envs/contrib/<name>/<package> -a <harness> -m <model> -o runs --job-name <job name> -y`, with any model and harness, and the users' model set as in [evals/README.md](evals/README.md). Say what you ran and what came of it |
-| Recommended | A solution | An Oracle Robot script in `oracle/`, and a line in `CONTRIB.md` on how to run it. Harbor runs `steps/d<k>/solution/solve.sh` with its `oracle` agent, so a script written for `oracle/` is adapted into that at review. A solution for the whole day is welcome too. Keep it a public example: a solution to a task that may be scored is not put in the pull request (see the paragraph below the table) |
+| Recommended | A reference solution | The robot's actions for the subtasks you add, as a script or a recorded trajectory: a script goes in `solution/` inside the package, where Harbor runs it with `-a oracle`; a trajectory can be linked in the description. It is the clearest sign that the subtasks can be done, and it counts for a great deal when we choose |
 | Optional | What it looks like | A few camera images and the day's replay video, dropped into the description box of the pull request, where they play in the page. GitHub takes up to 10 MB a file, `.mp4`, `.mov` or `.webm` (H.264 plays everywhere) |
 | Optional | The score | The `reward.json` of the days, pasted into the description |
 | Optional | A run can be inspected | Remove the keys and upload it to Harbor Hub as public: `bash evals/redact_runs.sh runs/<job name>`, then `harbor upload runs/<job name> --public`. Give the job link |
-
-A solution is the one thing that shows the subtasks can be done rather than only that the world runs. If you do not have one, open the pull request as a draft and say which subtasks are still unsolved; someone here or another contributor may take it on, and the folder stays yours in the credits. A solution for a task that will be scored does not go into the pull request: send it by email, and write in the pull request that it was sent.
 
 A low score is fine, and tells us the day is not trivial: today's models complete few subtasks, and that is what the benchmark measures. What we want to see is that the day runs and reads the way you meant it to; we look at the rest ourselves when we review.
 
@@ -129,11 +123,10 @@ Runs, pictures and videos stay out of git. A run folder holds your model's key u
 
 ### What happens next
 
-1. We look at the pull request and answer in it. For a runnable contribution we read the package and we may ask for changes; a solution, if it is there, is run against the subtasks you add.
+1. We look at the pull request and answer in it. For a runnable contribution we run it on our machines and check that every subtask can be done, that the scoring is fair, and that the licenses allow redistribution. We may ask for changes.
 2. We merge it into `2.0.0-dev`. A merged contribution is a candidate for 2.0 and is there for everyone to run and to build on.
-3. For the release we choose among the candidates, build the packages and the images once, and verify that build: it starts and renders, a reference solution (yours, or one we write) passes the subtasks, the cases you listed under "What counts as a failure" are refused, and the day runs from its initial state to its end without a reset. [envs/contrib/VERIFICATION.md](https://github.com/tapeo-ai/robot-daily-exam/blob/2.0.0-dev/envs/contrib/VERIFICATION.md) has what that check is.
-4. What is released is the build that was verified, with a lock file pinning the packages and the image digests. So the released files are the ones we checked; they do not change under you after the proof.
-5. Contributions that go into 2.0 are acknowledged in its release notes and in its paper. For substantial contributions we invite the contributors to join the paper as authors.
+3. For the release we choose among the candidates, regenerate the packages and rebuild the images ourselves, so the released files may differ in detail from yours. The chosen ones move to `envs/robot-daily-exam/`.
+4. Contributions that go into 2.0 are acknowledged in its release notes and in its paper. For substantial contributions we invite the contributors to join the paper as authors.
 
 By opening a pull request you agree that the files in it are released under this repository's [MIT license](LICENSE).
 
