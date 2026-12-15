@@ -45,3 +45,19 @@ harbor run -p envs/contrib/office-intake-handoff/rde-office-intake-handoff-1d-na
 ## Verification
 
 **Unverified.** Maintainers update this after reproducing the reference solution and checking the final release build.
+
+## Reference solution
+
+The Day 1 oracle is in [`steps/d1/solution/`](rde-office-intake-handoff-1d-nav/steps/d1/solution/). It waits for each request and carries both boxes through all four handoffs using the released robot client. It uses fixed coordinates calibrated for this Office/nav world.
+
+From the repository root, run:
+
+```bash
+RDE_NPC_BACKEND=off RDE_REPLAY=0 harbor run \
+  -p envs/contrib/office-intake-handoff/rde-office-intake-handoff-1d-nav \
+  -a oracle -o runs --job-name office-reference -y
+```
+
+The author reproduced all four requests in one continuous Day 1 with the original initial state, world seed 821 and robot seed 1. The official verifier returned **4/4 (reward 1.00)** in 232.2 robot seconds, with zero drops and zero breaks. NPC language-model calls were disabled. The scripted requests and verifier remained active.
+
+A near miss is picking up the out-of-route dark blue box during a request and putting it back. The request must still earn no credit.
