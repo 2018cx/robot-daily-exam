@@ -41,3 +41,7 @@ Configure the agent and NPC model access as described in [the evaluation guide](
 RDE_NPC_BACKEND=off harbor task start-env -p envs/contrib/office-intake-handoff/rde-office-intake-handoff-1d-nav
 harbor run -p envs/contrib/office-intake-handoff/rde-office-intake-handoff-1d-nav -a codex -m openai/gpt-6.2-sol -o runs --job-name office-intake-handoff -y
 ```
+
+## Verification
+
+**Unverified.** Maintainers update this after reproducing the reference solution and checking the final release build.
