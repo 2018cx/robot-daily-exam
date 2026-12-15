@@ -29,6 +29,10 @@ The scanner dwell time and the books' destinations are in the scheduled messages
 Uses the released v1204 Library assets and the original Library nav interface. Configure the NPC model as `deepseek-v4.1-flash-1017-h20` with API settings supplied outside the package.
 
 ```bash
-RDE_NPC_BACKEND=off harbor task start-env -p rde-library-comparison-1d-nav
-harbor run -p rde-library-comparison-1d-nav -a codex -m openai/gpt-6.2-sol -o runs --job-name library-comparison -y
+RDE_NPC_BACKEND=off harbor task start-env -p envs/contrib/library-comparison/rde-library-comparison-1d-nav
+harbor run -p envs/contrib/library-comparison/rde-library-comparison-1d-nav -a codex -m openai/gpt-6.2-sol -o runs --job-name library-comparison -y
 ```
+
+## Verification
+
+**Unverified.** Maintainers update this after reproducing the reference solution and checking the final release build.
