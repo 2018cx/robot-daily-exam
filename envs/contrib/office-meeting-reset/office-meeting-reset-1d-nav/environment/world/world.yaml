@@ -332,7 +332,21 @@ job:
       - 3.92
       - -15.73
       - 180
-      name: the meeting table
+      name: the meeting table outside both review places
+    meeting_north:
+      obj: table_d643090
+      at: [3.32, -15.36]
+      z: 0.75
+      region: [[3.05, -15.49], [3.5, -15.22]]
+      stand: [3.92, -15.73, 180]
+      name: the north place on the meeting table
+    meeting_south:
+      obj: table_d643090
+      at: [3.32, -15.82]
+      z: 0.75
+      region: [[3.05, -15.95], [3.5, -15.69]]
+      stand: [3.92, -15.73, 180]
+      name: the south place on the meeting table
     pantry:
       obj: cabinet_4c482f0
       at:
@@ -366,6 +380,7 @@ job:
       - 0
       name: the supply counter, the south end of the pantry counter
   groups:
+    whole_table: [meeting_table, meeting_north, meeting_south]
     lin_desks:
     - lin_desk_a
     - lin_desk_b
@@ -574,7 +589,7 @@ job:
         - $sun_desk
       - rests_on:
         - prototype
-        - $meeting_table
+        - $whole_table
       - rests_on:
         - guest_gift
         - $sun_desk
@@ -587,11 +602,11 @@ job:
           drop: item
       - rests_on:
         - cocoa_box
-        - $meeting_table
+        - $whole_table
       - none:
           moved_from:
           - cocoa_box
-          - $meeting_table
+          - $whole_table
       by: +32min
     gift_setup:
       all:
@@ -600,27 +615,27 @@ job:
         - $sun_desk
       - rests_on:
         - guest_gift
-        - $meeting_table
+        - $whole_table
       - in_zone:
         - prototype
         - $north_place
       - rests_on:
         - prototype
-        - $meeting_table
+        - $whole_table
       - none:
           moved_from:
           - prototype
-          - $meeting_table
+          - $whole_table
       - upright: item
       - none:
           drop: item
       - rests_on:
         - cocoa_box
-        - $meeting_table
+        - $whole_table
       - none:
           moved_from:
           - cocoa_box
-          - $meeting_table
+          - $whole_table
       by: +43min
     prototype_hold:
       all:
@@ -635,21 +650,21 @@ job:
         - $south_place
       - rests_on:
         - guest_gift
-        - $meeting_table
+        - $whole_table
       - none:
           moved_from:
           - guest_gift
-          - $meeting_table
+          - $whole_table
       - upright: item
       - none:
           drop: item
       - rests_on:
         - cocoa_box
-        - $meeting_table
+        - $whole_table
       - none:
           moved_from:
           - cocoa_box
-          - $meeting_table
+          - $whole_table
       by: +32min
     seat_change:
       all:
@@ -671,11 +686,11 @@ job:
           drop: item
       - rests_on:
         - cocoa_box
-        - $meeting_table
+        - $whole_table
       - none:
           moved_from:
           - cocoa_box
-          - $meeting_table
+          - $whole_table
       by: +37min
     reopen_review:
       all:
@@ -690,21 +705,21 @@ job:
         - $north_place
       - rests_on:
         - guest_gift
-        - $meeting_table
+        - $whole_table
       - none:
           moved_from:
           - guest_gift
-          - $meeting_table
+          - $whole_table
       - upright: item
       - none:
           drop: item
       - rests_on:
         - cocoa_box
-        - $meeting_table
+        - $whole_table
       - none:
           moved_from:
           - cocoa_box
-          - $meeting_table
+          - $whole_table
       by: +65min
     split_reset:
       all:
@@ -732,11 +747,11 @@ job:
           drop: item
       - rests_on:
         - cocoa_box
-        - $meeting_table
+        - $whole_table
       - none:
           moved_from:
           - cocoa_box
-          - $meeting_table
+          - $whole_table
       by: +95min
   latents:
   - id: P-north
@@ -831,6 +846,8 @@ job:
     lin_desk_b: the fourth-row window desk
     zhou_desk: the director's desk, front row, south side
     meeting_table: the meeting table
+    meeting_north: meeting table spot A
+    meeting_south: meeting table spot B
     pantry: the pantry counter
     supply_shelf: the supply counter by the pantry
   places:

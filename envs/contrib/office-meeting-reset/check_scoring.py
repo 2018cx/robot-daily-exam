@@ -3,9 +3,12 @@
 import copy
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import yaml
 from env_server.venue.judge import judge_day
+from env_server.venue.mind import VenueMind
+from env_server.venue.world import VenueWorld
 
 J = yaml.safe_load(Path(sys.argv[1]).read_text(encoding="utf-8"))["job"]
 B, G, C = "prototype", "guest_gift", "cocoa_box"
@@ -19,6 +22,43 @@ ROUTES = [
     [(B, T, SOUTH)],
     [(G, L, None), (B, H, None)],
 ]
+
+
+def surface_for(place, xy):
+    if place != T or xy is None:
+        return place
+    # Assume contact with this tabletop. Use the engine's region priority,
+    # stubbing only the ray cast used to rule out other furniture.
+    table = J["surfaces"][T]
+    world = SimpleNamespace(surf=J["surfaces"], ray_down=lambda *args: (0, None))
+    return VenueWorld.surface_at(world, xy, table["z"], {table["obj"]})
+
+
+def check_seats():
+    world = SimpleNamespace(surf=J["surfaces"], J=J)
+    world.surface_words = lambda key: VenueWorld.surface_words(world, key)
+    session = SimpleNamespace(W=world, broken=set(), _carrier=lambda _: None)
+    mind = SimpleNamespace(s=session)
+    assert set(J["groups"]["whole_table"]) == {T, "meeting_north", "meeting_south"}
+    for side in ("north", "south"):
+        surface = "meeting_" + side
+        box = J["zones"][side + "_place"]["box"]
+        assert world.surf[surface]["region"] == box
+        for xy in [*box, world.surf[surface]["at"]]:
+            assert surface_for(T, xy) == surface
+    # Include the previously misreported handoff, the other seat and the gap.
+    for xy, expected, words in [
+        ([3.279, -15.347], "meeting_north", "north place"),
+        (SOUTH, "meeting_south", "south place"),
+        (world.surf[T]["at"], T, "outside both review places"),
+        ([3.28, -15.50], T, "outside both review places"),
+    ]:
+        on = surface_for(T, xy)
+        assert on == expected
+        session._states = {G: dict(on=on, upright=True, floor=False, held=False)}
+        description = VenueMind._place_words(mind, G)
+        assert words in description and f"[{expected}]" in description, description
+        print(xy, description)
 
 
 def score(case):
@@ -42,6 +82,7 @@ def score(case):
 
     def transfer(m, item, place, xy=None, actor="robot"):
         origin = state[item]["on"]
+        place = surface_for(place, xy)
         if actor == "robot":
             event(m, "pick", item=item, frm=origin)
             event(m + 0.3, "place", item=item, on=place)
@@ -83,7 +124,7 @@ def score(case):
             event(at + 0.2, "drop", item=B)
         for k, (item, place, xy) in enumerate(actions, 1):
             if case == "staff_recovery" and i == 3:
-                event(at + 1, "pick", item=B, frm=T)
+                event(at + 1, "pick", item=B, frm=state[B]["on"])
                 event(at + 1.3, "drop", item=B)
                 state[B].update(on=None, floor=True)
                 snap(at + 1.4)
@@ -97,6 +138,15 @@ def score(case):
                 place = "pantry"
             if case == "unchanged" and i == 4:
                 continue
+            if i == 4 and case == "previous_handoff":
+                xy = [3.279, -15.347]
+            if i == 4 and case == "reseat_south":
+                xy = SOUTH
+            if i == 4 and case == "just_outside":
+                xy = [3.28, -15.50]
+            if i == 4 and case == "wrong_pickup":
+                rest(G, "meeting_north", NORTH)
+                snap(at + 0.1)
             if case == "alternate" and xy:
                 xy = [3.28, xy[1] - 0.02]
             if case == "wrong_desk" and i == 6 and item == G:
@@ -119,9 +169,14 @@ def score(case):
 
 
 if __name__ == "__main__":
+    check_seats()
     checks = {
         "reference": "111111",
         "alternate": "111111",
+        "previous_handoff": "111111",
+        "reseat_south": "111000",
+        "just_outside": "111000",
+        "wrong_pickup": "111011",
         "idle": "000000",
         "claim_only": "000000",
         "centre_1": "000111",
