@@ -2,15 +2,14 @@ schema_version = "1.3"
 multi_step_reward_strategy = "mean"
 
 [task]
-name = "2018cx/rde-library-comparison-1d-nav"
+name = "robot-daily-exam/library-comparison-1d-nav"
 description = "Check in two books for comparison and route them separately as each is released."
-keywords = ["embodied", "robot", "multi-day", "self-improvement"]
+keywords = ["embodied", "robot"]
 
 [metadata]
 world = "world.yaml"
 memory = "keep"
 days = 1
-task_version = "draft-0.2"
 render = "blender"
 
 [environment]
@@ -36,7 +35,8 @@ timeout_sec = 10800
 name = "d1"
 artifacts = [
   {source = "/world_logs/d1", service = "world", destination = "world/d1"},
-  {source = "/home/robot", destination = "workspace"}
+  {source = "/home/robot", destination = "workspace"},
+  {source = "/world_logs/life.json", service = "world", destination = "world/life.json"}
 ]
 
 [steps.agent]

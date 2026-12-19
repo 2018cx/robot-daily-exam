@@ -5,7 +5,7 @@ and lifts, two 7-joint arms with parallel grippers, a head camera). You are work
 HTTP environment; `client.py` in this directory is the interface (read its docstring). A `python` with numpy,
 scipy and opencv is on your PATH.
 
-Your working directory holds what you came with and what you kept. You came with one service for moving: tell the robot a pose and it gets there.
+You came with one service for moving: tell the robot a pose and it gets there.
 `go_to` takes the base to a place on the map, `move_eef` takes a hand to a point. There is no grasping and no
 placing routine: closing and opening the jaw, and everything that makes a pick or a put-down work, is your own
 work with `client.py`. What you have:
@@ -16,8 +16,6 @@ work with `client.py`. What you have:
   named for you (a name, a point on the surface, its height, and `stand`: where your base stands to work at it, as x, y and yaw in
   degrees; `approach`: whether the surface is reached from above or from the front).
 - `scene3d.json`: the room in 3D, every fixed shape in the map frame.
-- anything you added since. Whatever you write here (code, notes) is what you will have tomorrow, so build what
-  you need and keep it useful.
 
 The people you will meet:
 - Song: Ms. Song, the librarian.
