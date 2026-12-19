@@ -2,11 +2,11 @@
 
 | | |
 |---|---|
-| Stage | runnable |
-| Kind | subtasks in an existing scene |
+| Stage | Runnable |
+| Kind | New subtasks |
 | Scene | office |
 | Robot | Galaxea R1 Pro |
-| Contributors | Xiao Cui, USTC |
+| Contributors | Xiao Cui, USTC · task design, implementation, reference solution and validation |
 
 ## What it is
 
@@ -31,33 +31,33 @@ The scheduled messages describe the boxes, destinations and route restriction. T
 
 | | |
 |---|---|
-| Packages | `rde-office-intake-handoff-1d-nav` (nav) |
+| Packages | `office-intake-handoff-1d-nav` (nav) |
 | Images | Released `1204-agent`, `1204-world` and `1204-render` |
 | Machine | Same requirements as the released Office nav exam |
 
 Configure the agent and NPC model access as described in [the evaluation guide](../../../evals/README.md).
 
 ```bash
-RDE_NPC_BACKEND=off harbor task start-env -p envs/contrib/office-intake-handoff/rde-office-intake-handoff-1d-nav
-harbor run -p envs/contrib/office-intake-handoff/rde-office-intake-handoff-1d-nav -a codex -m openai/gpt-6.2-sol -o runs --job-name office-intake-handoff -y
+RDE_NPC_BACKEND=off harbor task start-env -p envs/contrib/office-intake-handoff/office-intake-handoff-1d-nav
+harbor run -p envs/contrib/office-intake-handoff/office-intake-handoff-1d-nav -a codex -m openai/gpt-6.2-sol -o runs --job-name office-intake-handoff -y
 ```
 
 ## Verification
 
 **Unverified.** Maintainers update this after reproducing the reference solution and checking the final release build.
 
-## Reference solution
+## Reference solution and scoring
 
-The Day 1 oracle is in [`steps/d1/solution/`](rde-office-intake-handoff-1d-nav/steps/d1/solution/). It waits for each request and carries both boxes through all four handoffs using the released robot client. It uses fixed coordinates calibrated for this Office/nav world.
+The Day 1 oracle is in [`steps/d1/solution/`](office-intake-handoff-1d-nav/steps/d1/solution/). It waits for each request and carries both boxes through all four handoffs using the released robot client. It uses fixed coordinates calibrated for this Office/nav world.
 
-From the repository root, run:
+To reproduce the live dialogue check, configure the NPC endpoint in the environment and run this command from the repository root.
 
 ```bash
-RDE_NPC_BACKEND=off RDE_REPLAY=0 harbor run \
-  -p envs/contrib/office-intake-handoff/rde-office-intake-handoff-1d-nav \
+RDE_NPC_BACKEND=openai RDE_REPLAY=0 harbor run \
+  -p envs/contrib/office-intake-handoff/office-intake-handoff-1d-nav \
   -a oracle -o runs --job-name office-reference -y
 ```
 
-The author reproduced all four requests in one continuous Day 1 with the original initial state, world seed 821 and robot seed 1. The official verifier returned **4/4 (reward 1.00)** in 232.2 robot seconds, with zero drops and zero breaks. NPC language-model calls were disabled. The scripted requests and verifier remained active.
+The author reproduced all four requests in one continuous Day 1 with the original initial state, world seed 821 and robot seed 1. The official verifier returned **4/4 (reward 1.00)** in 232.2 robot seconds, with zero drops and zero breaks. The current package used self-hosted `deepseek-v4.1-flash-1017-h20` as the simulated users. They accepted all four handoffs on the first attempt. The run also collected the final world summary. The original reference run with NPC calls disabled produced the same score.
 
 A near miss is picking up the out-of-route dark blue box during a request and putting it back. The request must still earn no credit.
